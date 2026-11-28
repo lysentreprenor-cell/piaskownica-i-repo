@@ -26,11 +26,17 @@ def main():
     try:
         link = link_youtube(os.environ["LINK"])
         film = os.path.join(tmp, "film.mp4")
-        p = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress", "-f", "bv*[height<=1080]+ba/b",
-                            "--merge-output-format", "mp4", "-o", film, link], capture_output=True, text=True, timeout=600)
-        if p.returncode != 0 or not os.path.exists(film):
-            raise RuntimeError("yt-dlp: " + (p.stderr or p.stdout)[-1200:])
-        meta = json.loads(subprocess.run(["yt-dlp", "-j", "--no-playlist", link], capture_output=True, text=True, timeout=120).stdout or "{}")
+        bledy = []
+        for klient in ["tv_simply", "web_safari", "android_vr", "mweb"]:   # różne „klienty” YouTube; pierwszy, który zadziała
+            p = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress", "--js-runtimes", "node",
+                                "--extractor-args", f"youtube:player_client={klient}", "-f", "bv*[height<=1080]+ba/b",
+                                "--merge-output-format", "mp4", "-o", film, link], capture_output=True, text=True, timeout=600)
+            if p.returncode == 0 and os.path.exists(film):
+                break
+            bledy.append(f"[{klient}] " + (p.stderr or p.stdout)[-400:])
+        else:
+            raise RuntimeError("yt-dlp: " + "\n".join(bledy)[-1800:])
+        meta = json.loads(subprocess.run(["yt-dlp", "-j", "--no-playlist", "--js-runtimes", "node", "--extractor-args", f"youtube:player_client={klient}", link], capture_output=True, text=True, timeout=120).stdout or "{}")
         dl = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film],
                                   capture_output=True, text=True).stdout)
         n = 40; fps = n / max(dl, 1)
