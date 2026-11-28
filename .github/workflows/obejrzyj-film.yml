@@ -5,19 +5,13 @@
 # Bezpieczeństwo: link idzie przez env do pliku — nigdy wprost do `run:`; tylko adresy YouTube.
 # Repo jest publiczne: link i wyniki widzi każdy. Tylko filmy właściciela albo publiczne do analizy.
 name: Obejrzyj film
-run-name: obejrzyj ${{ inputs.zlecenie }}
+run-name: obejrzyj ${{ github.ref_name }}
 
+# Uruchamianie: wypchnij gałąź `zlecenia-filmow/<nazwa>` z plikiem `zlecenie-filmu.txt` (jedna linia: link).
+# Wyniki trafiają na gałąź `wyniki-filmow/<nazwa>`.
 on:
-  workflow_dispatch:
-    inputs:
-      link:
-        description: Link do filmu (YouTube)
-        type: string
-        required: true
-      zlecenie:
-        description: Krótka nazwa zlecenia (litery, cyfry, myślnik)
-        type: string
-        required: true
+  push:
+    branches: ['zlecenia-filmow/**']
 
 permissions:
   contents: write
@@ -32,17 +26,14 @@ jobs:
         run: pip install --quiet yt-dlp numpy && ffmpeg -version | head -1
 
       - name: pobierz i przeanalizuj
-        env:
-          LINK: ${{ inputs.link }}
-          ZLECENIE: ${{ inputs.zlecenie }}
-        run: python3 narzedzia/obejrzyj_film.py
+        run: LINK="$(head -1 zlecenie-filmu.txt)" python3 narzedzia/obejrzyj_film.py
 
       - name: zapisz wyniki na gałęzi
         env:
-          ZLECENIE: ${{ inputs.zlecenie }}
+          GALAZ: ${{ github.ref_name }}
         run: |
           set -e
-          Z=$(printf '%s' "$ZLECENIE" | tr -cd 'a-zA-Z0-9-' | cut -c1-40)
+          Z=$(printf '%s' "${GALAZ#zlecenia-filmow/}" | tr -cd 'a-zA-Z0-9-' | cut -c1-40)
           cd "$RUNNER_TEMP/wynik"
           git init -q -b "wyniki-filmow/$Z"
           git config user.name "obejrzyj-film"

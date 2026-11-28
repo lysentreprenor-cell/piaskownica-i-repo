@@ -42,6 +42,6 @@ wszystko idzie jawnie i jest publiczne** — tak wolno tylko przy ręcznych pró
 
 ## Obejrzyj film (dla aplikacji filmiki)
 
-Osobny workflow `.github/workflows/obejrzyj-film.yml` (wejścia `link`, `zlecenie`): pobiera film z YouTube tylko do
+Osobny workflow `.github/workflows/obejrzyj-film.yml` (uruchamiany wypchnięciem gałęzi `zlecenia-filmow/<nazwa>` z plikiem `zlecenie-filmu.txt` = link): pobiera film z YouTube tylko do
 pamięci przebiegu i zapisuje na gałęzi `wyniki-filmow/<zlecenie>` kontaktówkę klatek, dźwięk i `info.json`
 (długość, miejsca dużych zmian obrazu). Wideo nie jest zapisywane. Link i wyniki są publiczne.
