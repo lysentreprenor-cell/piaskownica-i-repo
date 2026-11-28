@@ -39,3 +39,9 @@ wszystko idzie jawnie i jest publiczne** — tak wolno tylko przy ręcznych pró
    `{ok, wynik}`, zawsze kończy się kodem 0.
 2. Nazwa do listy `options` i krok `if: inputs.narzedzie == '<nazwa>'` w `narzedzie.yml`.
 3. Test w `narzedzia/narzedzia.test.mjs`, `npm test`.
+
+## Obejrzyj film (dla aplikacji filmiki)
+
+Osobny workflow `.github/workflows/obejrzyj-film.yml` (wejścia `link`, `zlecenie`): pobiera film z YouTube tylko do
+pamięci przebiegu i zapisuje na gałęzi `wyniki-filmow/<zlecenie>` kontaktówkę klatek, dźwięk i `info.json`
+(długość, miejsca dużych zmian obrazu). Wideo nie jest zapisywane. Link i wyniki są publiczne.

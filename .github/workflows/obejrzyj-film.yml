@@ -1,0 +1,52 @@
+# Obejrzyj film (dla aplikacji filmiki): pobiera film z linku TYLKO do pamięci przebiegu, robi z niego
+# kontaktówkę klatek, pomiar przeskoków (różnica klatek) i sam dźwięk do transkrypcji,
+# a wyniki (bez wideo) zapisuje na gałęzi `wyniki-filmow/<zlecenie>`. Wideo znika razem z maszyną przebiegu.
+#
+# Bezpieczeństwo: link idzie przez env do pliku — nigdy wprost do `run:`; tylko adresy YouTube.
+# Repo jest publiczne: link i wyniki widzi każdy. Tylko filmy właściciela albo publiczne do analizy.
+name: Obejrzyj film
+run-name: obejrzyj ${{ inputs.zlecenie }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: Link do filmu (YouTube)
+        type: string
+        required: true
+      zlecenie:
+        description: Krótka nazwa zlecenia (litery, cyfry, myślnik)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  obejrzyj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: narzędzia
+        run: pip install --quiet yt-dlp numpy && ffmpeg -version | head -1
+
+      - name: pobierz i przeanalizuj
+        env:
+          LINK: ${{ inputs.link }}
+          ZLECENIE: ${{ inputs.zlecenie }}
+        run: python3 narzedzia/obejrzyj_film.py
+
+      - name: zapisz wyniki na gałęzi
+        env:
+          ZLECENIE: ${{ inputs.zlecenie }}
+        run: |
+          set -e
+          Z=$(printf '%s' "$ZLECENIE" | tr -cd 'a-zA-Z0-9-' | cut -c1-40)
+          cd "$RUNNER_TEMP/wynik"
+          git init -q -b "wyniki-filmow/$Z"
+          git config user.name "obejrzyj-film"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Wyniki obejrzenia filmu ($Z)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/wyniki-filmow/$Z"
+          echo "Zapisano na gałęzi wyniki-filmow/$Z"
