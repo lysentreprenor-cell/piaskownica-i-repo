@@ -50,3 +50,9 @@ pamięci przebiegu i zapisuje na gałęzi `wyniki-filmow/<zlecenie>` kontaktówk
 
 `.github/workflows/podglad-filmu.yml`: przeglądarka (Playwright) otwiera link YouTube, odtwarza film bez dźwięku i co sekundę
 robi zrzut odtwarzacza. Uruchamianie: gałąź `zlecenia-podglad/<nazwa>` z plikiem `zlecenie-filmu.txt`; wyniki na `wyniki-podglad/<nazwa>`.
+
+## Oglądacz (Termux na telefonie, dla filmiki)
+
+`ogladacz/instaluj.sh` + `ogladacz/ogladacz.sh`: telefon z domowym internetem pobiera film na chwilę, robi kontaktówki,
+listę cięć i dźwięk, wysyła je do prywatnego repo filmiki (gałąź `ogladacz-wyniki`) i kasuje film. Zlecenia: gałąź
+`ogladacz-zlecenia` w filmiki (plik `zlecenie.txt`: „id link”). Token tylko na telefonie.
