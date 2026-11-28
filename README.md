@@ -45,3 +45,8 @@ wszystko idzie jawnie i jest publiczne** — tak wolno tylko przy ręcznych pró
 Osobny workflow `.github/workflows/obejrzyj-film.yml` (uruchamiany wypchnięciem gałęzi `zlecenia-filmow/<nazwa>` z plikiem `zlecenie-filmu.txt` = link): pobiera film z YouTube tylko do
 pamięci przebiegu i zapisuje na gałęzi `wyniki-filmow/<zlecenie>` kontaktówkę klatek, dźwięk i `info.json`
 (długość, miejsca dużych zmian obrazu). Wideo nie jest zapisywane. Link i wyniki są publiczne.
+
+## Podgląd filmu (dla aplikacji filmiki)
+
+`.github/workflows/podglad-filmu.yml`: przeglądarka (Playwright) otwiera link YouTube, odtwarza film bez dźwięku i co sekundę
+robi zrzut odtwarzacza. Uruchamianie: gałąź `zlecenia-podglad/<nazwa>` z plikiem `zlecenie-filmu.txt`; wyniki na `wyniki-podglad/<nazwa>`.

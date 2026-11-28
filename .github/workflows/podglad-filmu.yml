@@ -1,0 +1,44 @@
+# Podgląd filmu (dla filmiki): przeglądarka otwiera link YouTube, odtwarza go bez dźwięku i robi zrzut co sekundę.
+# Uruchamianie: wypchnij gałąź `zlecenia-podglad/<nazwa>` z plikiem `zlecenie-filmu.txt` (jedna linia: link).
+# Wyniki (zrzuty, bez wideo) trafiają na gałąź `wyniki-podglad/<nazwa>`. Repo publiczne: link i zrzuty widzi każdy.
+name: Podgląd filmu
+run-name: podgląd ${{ github.ref_name }}
+
+on:
+  push:
+    branches: ['zlecenia-podglad/**']
+
+permissions:
+  contents: write
+
+jobs:
+  podglad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: przeglądarka
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium > /dev/null
+      - name: otwórz i obejrzyj
+        run: node narzedzia/podglad_filmu.mjs "$(head -1 zlecenie-filmu.txt)" "$RUNNER_TEMP/wynik"
+      - name: kontaktówka
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/wynik" && ls klatka-*.png >/dev/null 2>&1 && \
+            ffmpeg -v error -y -framerate 1 -pattern_type glob -i 'klatka-*.png' -vf "scale=320:-1,tile=6x10" -frames:v 1 kontaktowka.jpg && \
+            rm -f klatka-*.png || true
+      - name: zapisz wyniki na gałęzi
+        if: always()
+        env:
+          GALAZ: ${{ github.ref_name }}
+        run: |
+          set -e
+          Z=$(printf '%s' "${GALAZ#zlecenia-podglad/}" | tr -cd 'a-zA-Z0-9-' | cut -c1-40)
+          mkdir -p "$RUNNER_TEMP/wynik" && cd "$RUNNER_TEMP/wynik"
+          git init -q -b "wyniki-podglad/$Z"
+          git config user.name "podglad-filmu"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Wyniki podglądu filmu ($Z)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/wyniki-podglad/$Z"
