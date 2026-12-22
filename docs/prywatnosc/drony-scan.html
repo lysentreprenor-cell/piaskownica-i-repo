@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Polityka prywatności — Drony Scan</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0 auto; max-width: 720px; padding: 24px 16px 48px;
+      background: #020a05; color: #b8f5c8;
+      font: 15px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    }
+    h1 { color: #39ff7a; font-size: 22px; }
+    h2 { color: #39ff7a; font-size: 16px; margin-top: 28px; }
+    a { color: #3ec8ff; }
+    .muted { color: #5f9a72; }
+  </style>
+</head>
+<body>
+  <h1>Polityka prywatności — Drony Scan</h1>
+  <p class="muted">Obowiązuje od: 26 września 2026 r.</p>
+
+  <p>Drony Scan to aplikacja pokazująca na radarze samoloty i drony w okolicy. Nie ma kont
+  użytkowników, reklam ani narzędzi analitycznych i nie zbiera danych osobowych na żadnym serwerze
+  twórcy aplikacji.</p>
+
+  <h2>1. Lokalizacja</h2>
+  <p>Za Twoją zgodą aplikacja odczytuje lokalizację telefonu, żeby ustawić środek radaru. Lokalizacja
+  jest używana tylko wtedy, gdy aplikacja jest otwarta. Nie jest zapisywana ani wysyłana do twórcy aplikacji.</p>
+  <p>Aby pobrać listę samolotów w okolicy, aplikacja wysyła <strong>przybliżoną</strong> pozycję
+  (zaokrągloną do ok. 1 km) do publicznych serwisów danych lotniczych:
+  <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> oraz — zapasowo —
+  <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a>.
+  Te serwisy, jak każdy serwer w internecie, widzą też adres IP urządzenia. Ich zasady opisują
+  ich własne polityki prywatności.</p>
+  <p>Możesz odmówić dostępu do lokalizacji. Radar pokaże wtedy domyślny obszar.</p>
+
+  <h2>2. Bluetooth (aplikacja na Androida)</h2>
+  <p>Za Twoją zgodą aplikacja nasłuchuje przez Bluetooth telefonu sygnałów Remote ID, które drony
+  nadają publicznie z założenia. Odbierane są wyłącznie ogłoszenia Remote ID; aplikacja nie łączy się
+  z żadnym urządzeniem i nie zbiera informacji o innych urządzeniach Bluetooth. Dane są przetwarzane
+  tylko na telefonie, nigdzie nie są wysyłane ani zapisywane, a nasłuch działa tylko wtedy, gdy
+  aplikacja jest otwarta. Android wymaga do tego także zgody na lokalizację.</p>
+
+  <h2>3. Zewnętrzny odbiornik dronów (opcjonalnie)</h2>
+  <p>Jeśli w ustawieniach wpiszesz adres własnego odbiornika Remote ID (np. Raspberry Pi w sieci
+  domowej), aplikacja łączy się bezpośrednio z tym urządzeniem i odbiera od niego dane o dronach.
+  Nic nie jest przy tym wysyłane do twórcy aplikacji.</p>
+
+  <h2>4. Dane zapisywane na telefonie</h2>
+  <p>Aplikacja zapamiętuje na telefonie ustawienia (zasięg radaru, włączone źródła, adres odbiornika)
+  oraz historię wykrytych dronów (czas, numer Remote ID, maks. wysokość, najmniejsza odległość; do 200 wpisów).
+  Te dane nie opuszczają telefonu, chyba że sam je wyeksportujesz. Historię usuniesz przyciskiem „Wyczyść”,
+  a wszystko — czyszcząc dane aplikacji albo ją odinstalowując.</p>
+
+  <h2>5. Dane o samolotach i dronach</h2>
+  <p>Informacje o statkach powietrznych (znak wywoławczy, rejestracja, pozycja, numer Remote ID)
+  pochodzą z sygnałów nadawanych publicznie z założenia (ADS-B, Remote ID). Poza historią dronów
+  opisaną wyżej aplikacja ich nie przechowuje.</p>
+
+  <h2>6. Dzieci</h2>
+  <p>Aplikacja nie jest skierowana do dzieci poniżej 13 lat i świadomie nie zbiera ich danych.</p>
+
+  <h2>7. Kontakt</h2>
+  <p>Pytania dotyczące prywatności: <a href="mailto:lysentreprenor@gmail.com">lysentreprenor@gmail.com</a></p>
+
+  <h2>8. Zmiany</h2>
+  <p>O zmianach tej polityki poinformujemy, aktualizując tę stronę i datę na górze.</p>
+</body>
+</html>
